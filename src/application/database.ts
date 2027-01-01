@@ -34,6 +34,7 @@ prismaClient.$on("info", (e) => {
   logger.error(e);
 });
 
-prismaClient.$on("query", (e) => {
+// Params hold password hashes and tokens, so they must never be logged
+prismaClient.$on("query", ({ params, ...e }) => {
   logger.error(e);
 });
